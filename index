@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Petit Four | Baking Studio & Academy</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Kanit (TH) & Fredoka (EN Accent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Kanit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#FAF4EB',
+                            200: '#F5E6D3',
+                            900: '#4A3B32'
+                        },
+                        pastel: {
+                            pink: '#FBC5C5',
+                            mint: '#D1E8E2',
+                            yellow: '#F9E2AF',
+                            peach: '#F9D1C4',
+                            gold: '#D4A373'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                        accent: ['Fredoka', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .font-accent { font-family: 'Fredoka', sans-serif; }
+        /* Smooth transitions for interactive elements */
+        .gallery-item { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tab-btn.active {
+            background-color: #D4A373;
+            color: white;
+            box-shadow: 0 4px 14px rgba(212, 163, 115, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-cream-900 font-sans antialiased selection:bg-pastel-pink/50">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full bg-cream-50/90 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="w-12 h-12 rounded-full bg-pastel-peach flex items-center justify-center shadow-md transition-transform group-hover:rotate-12 duration-300">
+                    <i class="fa-solid fa-cookie-bite text-cream-900 text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-accent text-2xl font-bold tracking-tight text-cream-900">Le Petit Four</span>
+                    <p class="text-xs text-pastel-gold tracking-widest uppercase font-semibold">Baking Studio</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-base font-medium">
+                <a href="#home" class="hover:text-pastel-gold transition-colors duration-200">หน้าแรก</a>
+                <a href="#courses" class="hover:text-pastel-gold transition-colors duration-200">คอร์สทั้งหมด</a>
+                <a href="#gallery" class="hover:text-pastel-gold transition-colors duration-200">ผลงานนักเรียน</a>
+                <a href="#chefs" class="hover:text-pastel-gold transition-colors duration-200">เชฟผู้สอน</a>
+                <a href="#faq" class="hover:text-pastel-gold transition-colors duration-200">ถาม-ตอบ</a>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="hidden md:block">
+                <a href="#booking" class="bg-pastel-gold hover:bg-cream-900 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:shadow-lg inline-flex items-center space-x-2">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>จองคลาสเรียน</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-2xl p-2 hover:bg-cream-100 rounded-lg transition-colors focus:outline-none" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream-100 border-t border-cream-200 px-6 py-6 space-y-4 shadow-inner">
+            <a href="#home" class="block text-lg font-medium py-1 text-cream-900 hover:text-pastel-gold transition-colors" onclick="toggleMobileMenu()">หน้าแรก</a>
+            <a href="#courses" class="block text-lg font-medium py-1 text-cream-900 hover:text-pastel-gold transition-colors" onclick="toggleMobileMenu()">คอร์สทั้งหมด</a>
+            <a href="#gallery" class="block text-lg font-medium py-1 text-cream-900 hover:text-pastel-gold transition-colors" onclick="toggleMobileMenu()">ผลงานนักเรียน</a>
+            <a href="#chefs" class="block text-lg font-medium py-1 text-cream-900 hover:text-pastel-gold transition-colors" onclick="toggleMobileMenu()">เชฟผู้สอน</a>
+            <a href="#faq" class="block text-lg font-medium py-1 text-cream-900 hover:text-pastel-gold transition-colors" onclick="toggleMobileMenu()">ถาม-ตอบ</a>
+            <a href="#booking" class="block text-center bg-pastel-gold text-white py-3 rounded-xl font-semibold hover:bg-cream-900 transition-colors shadow-md" onclick="toggleMobileMenu()">
+                <i class="fa-regular fa-calendar-check mr-2"></i> จองคลาสเรียนด่วน
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden bg-gradient-to-b from-cream-100 to-cream-50 px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Background Elements -->
+        <div class="absolute top-1/4 -left-20 w-80 h-80 bg-pastel-pink/20 rounded-full filter blur-3xl opacity-60"></div>
+        <div class="absolute bottom-10 -right-20 w-96 h-96 bg-pastel-mint/30 rounded-full filter blur-3xl opacity-60"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid md:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Left Side Content -->
+            <div class="md:col-span-7 space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center space-x-2 bg-pastel-pink/30 text-cream-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-pastel-pink/50">
+                    <span class="animate-pulse">✨</span>
+                    <span>สตูดิโอสอนทำขนมระดับมืออาชีพ คลาสจำกัด 4 ท่านต่อรอบเท่านั้น</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                    อบความฝันให้หอมละมุน <br>
+                    <span class="text-pastel-gold font-accent relative">
+                        With Love & Butter
+                        <span class="absolute bottom-1 left-0 w-full h-2 bg-pastel-yellow/60 -z-10 rounded-full"></span>
+                    </span>
+                </h1>
+                <p class="text-gray-600 text-base sm:text-lg max-w-xl mx-auto md:mx-0 leading-relaxed">
+                    ค้นพบมนต์เสน่ห์แห่งการทำเบเกอรี่โฮมเมดสไตล์ฝรั่งเศสและญี่ปุ่น เรียนรู้จากวัตถุดิบนำเข้าระดับพรีเมียม ลงมือทำเองจริงทุกขั้นตอน เพื่อเปิดร้านหรือเป็นงานอดิเรกแสนสุขใจ
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
+                    <a href="#courses" class="bg-pastel-gold hover:bg-cream-900 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:shadow-xl text-center transform hover:-translate-y-1">
+                        <i class="fa-solid fa-store mr-2"></i> ค้นหาคอร์สเรียน
+                    </a>
+                    <a href="#booking" class="bg-white border-2 border-cream-200 hover:border-pastel-gold text-cream-900 hover:text-pastel-gold px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 text-center transform hover:-translate-y-1">
+                        <i class="fa-solid fa-calculator mr-2"></i> คำนวณราคา & จองคลาส
+                    </a>
+                </div>
+                
+                <!-- Quick Badge features -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-200 max-w-md mx-auto md:mx-0">
+                    <div class="text-center md:text-left">
+                        <p class="text-2xl sm:text-3xl font-bold text-pastel-gold">100%</p>
+                        <p class="text-xs sm:text-sm text-gray-500">ลงมือทำจริงคนเดียว</p>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <p class="text-2xl sm:text-3xl font-bold text-pastel-gold">15+</p>
+                        <p class="text-xs sm:text-sm text-gray-500">คอร์สครอบคลุม</p>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <p class="text-2xl sm:text-3xl font-bold text-pastel-gold">4 คน</p>
+                        <p class="text-xs sm:text-sm text-gray-500">สูงสุด/รอบเรียน</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Interactive Showcase (Image & Decor) -->
+            <div class="md:col-span-5 relative flex justify-center">
+                <div class="relative w-full max-w-sm sm:max-w-md">
+                    <!-- Main Image Frame with cute border -->
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-white rotate-2 hover:rotate-0 transition-transform duration-500 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=800" 
+                             alt="Student baking macarons" 
+                             class="w-full h-80 sm:h-96 object-cover hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://placehold.co/600x800/E3C5B5/4A3B32?text=Baking+School'">
+                    </div>
+                    <!-- Cute badges on layout -->
+                    <div class="absolute -top-6 -right-6 bg-pastel-yellow text-cream-900 rounded-2xl p-4 shadow-lg -rotate-12 border border-cream-200">
+                        <p class="font-accent text-center font-bold text-lg leading-tight">YUMMY!</p>
+                        <p class="text-[10px] text-center tracking-wide font-semibold text-gray-600">Premium French Butter</p>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white text-cream-900 rounded-2xl p-4 shadow-xl rotate-6 border border-cream-100 flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-pastel-mint flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-cream-900"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">รับใบประกาศนียบัตร</p>
+                            <p class="text-[10px] text-gray-400">หลังจบคอร์สหลักสูตร</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Student & Dessert Gallery with Lightbox -->
+    <section id="gallery" class="py-20 bg-cream-100 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-pastel-gold font-accent text-lg tracking-wider font-semibold uppercase">Studio Gallery</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">ผลงานนักเรียนและบรรยากาศห้องเรียน 🧁</h2>
+                <div class="w-24 h-1 bg-pastel-pink mx-auto rounded-full"></div>
+                <p class="text-gray-500">คลิกที่ภาพเพื่อขยายดูรายละเอียดความประณีต ผลงานของนักเรียนที่เรียนจริงกับพวกเรา</p>
+            </div>
+
+            <!-- Gallery Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterGallery('all')" class="tab-btn active px-6 py-2.5 rounded-full font-medium transition-all duration-300 text-sm sm:text-base bg-white border border-cream-200 hover:border-pastel-gold">ทั้งหมด</button>
+                <button onclick="filterGallery('cakes')" class="tab-btn px-6 py-2.5 rounded-full font-medium transition-all duration-300 text-sm sm:text-base bg-white border border-cream-200 hover:border-pastel-gold">เค้ก & ทาร์ต (Cakes)</button>
+                <button onclick="filterGallery('pastries')" class="tab-btn px-6 py-2.5 rounded-full font-medium transition-all duration-300 text-sm sm:text-base bg-white border border-cream-200 hover:border-pastel-gold">พาสทรีฝรั่งเศส (Pastries)</button>
+                <button onclick="filterGallery('breads')" class="tab-btn px-6 py-2.5 rounded-full font-medium transition-all duration-300 text-sm sm:text-base bg-white border border-cream-200 hover:border-pastel-gold">ขนมปัง (Breads)</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Item 1: Cake -->
+                <div class="gallery-item group relative cursor-pointer overflow-hidden rounded-2xl shadow-md bg-white aspect-square border border-cream-200" data-category="cakes" onclick="openLightbox('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=800', 'Elegant Strawberry Shortcake', 'ผลงานจากคลาสเรียนเค้กเกาหลีมินิมอล ปาดครีมเนียนละมุนพร้อมสตรอว์เบอร์รี่สด')">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=500" alt="Strawberry Shortcake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cream-900/80 via-cream-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-pastel-peach uppercase tracking-widest font-semibold">Cakes</span>
+                        <h4 class="text-white font-bold text-sm sm:text-base">Strawberry Shortcake</h4>
+                    </div>
+                </div>
+
+                <!-- Item 2: Pastry -->
+                <div class="gallery-item group relative cursor-pointer overflow-hidden rounded-2xl shadow-md bg-white aspect-square border border-cream-200" data-category="pastries" onclick="openLightbox('https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=800', 'Golden Croissant', 'ครัวซองต์เนยสดฝรั่งเศสแท้ รีดขึ้นรูปสวยงาม กรอบนอก เป็นโพรงด้านในอย่างสมบูรณ์แบบ')">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=500" alt="Croissants" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cream-900/80 via-cream-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-pastel-peach uppercase tracking-widest font-semibold">Pastries</span>
+                        <h4 class="text-white font-bold text-sm sm:text-base">Golden Croissant</h4>
+                    </div>
+                </div>
+
+                <!-- Item 3: Cake -->
+                <div class="gallery-item group relative cursor-pointer overflow-hidden rounded-2xl shadow-md bg-white aspect-square border border-cream-200" data-category="cakes" onclick="openLightbox('https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&q=80&w=800', 'Fruit Tart Palette', 'ทาร์ตผลไม้สดตกแต่งด้วยครีมคัสตาร์ดวานิลลามาดากัสการ์ หอมหวานชื่นใจ')">
+                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&q=80&w=500" alt="Fruit Tart" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cream-900/80 via-cream-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-pastel-peach uppercase tracking-widest font-semibold">Cakes</span>
+                        <h4 class="text-white font-bold text-sm sm:text-base">Fruit Tart Palette</h4>
+                    </div>
+                </div>
+
+                <!-- Item 4: Bread -->
+                <div class="gallery-item group relative cursor-pointer overflow-hidden rounded-2xl shadow-md bg-white aspect-square border border-cream-200" data-category="breads" onclick="openLightbox('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800', 'Japanese Sourdough & Shokupan', 'เรียนรู้การควบคุมอุณหภูมิและการนวดแป้งแบบเอเชียเพื่อให้ได้เนื้อนุ่มยืดหยุ่นดั่งใจ')">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=500" alt="Artisan Bread" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cream-900/80 via-cream-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-pastel-peach uppercase tracking-widest font-semibold">Breads</span>
+                        <h4 class="text-white font-bold text-sm sm:text-base">Shokupan & Sourdough</h4>
+                    </div>
+                </div>
+
+                <!-- Item 5: Pastry -->
+                <div class="gallery-item group relative cursor-pointer overflow-hidden rounded-2xl shadow-md bg-white aspect-square border border-cream-200" data-category="pastries" onclick="openLightbox('https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&q=80&w=800', 'French Colorful Macarons', 'เจาะลึกเคล็ดลับการตีเมอแรงก์อิตาเลียนและการทำไส้กานาชเข้มข้นรสชาติต่างๆ')">
+                    <img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&q=80&w=500" alt="Macarons" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cream-900/80 via-cream-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-pastel-peach uppercase tracking-widest font-semibold">Pastries</span>
+                        <h4 class="text-white font-bold text-sm sm:text-base">French Macarons</h4>
+                    </div>
+                </div>
+
+                <!-- Item 6: Pastry -->
+                <div class="gallery-item group relative cursor-pointer overflow-hidden rounded-2xl shadow-md bg-white aspect-square border border-cream-200" data-category="pastries" onclick="openLightbox('https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&q=80&w=800', 'Choux au Craquelin', 'ชูส์ครีมสไตล์ฝรั่งเศสผิวกรอบเคลือบคราเคอแลง พร้อมไส้คัสตาร์ดหอมหวานละมุนลิ้น')">
+                    <img src="https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&q=80&w=500" alt="Choux Cream" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cream-900/80 via-cream-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-pastel-peach uppercase tracking-widest font-semibold">Pastries</span>
+                        <h4 class="text-white font-bold text-sm sm:text-base">Choux au Craquelin</h4>
+                    </div>
+                </div>
+
+                <!-- Item 7: Bread -->
+                <div class="gallery-item group relative cursor-pointer overflow-hidden rounded-2xl shadow-md bg-white aspect-square border border-cream-200" data-category="breads" onclick="openLightbox('https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&q=80&w=800', 'Rustic Cinnamon Rolls', 'ซินนามอนโรลหอมเครื่องเทศเหนียวนุ่ม ราดด้วยครีมชีสฟรอสติ้งเยิ้มๆ รสเลิศ')">
+                    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&q=80&w=500" alt="Cinnamon Rolls" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cream-900/80 via-cream-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-pastel-peach uppercase tracking-widest font-semibold">Breads</span>
+                        <h4 class="text-white font-bold text-sm sm:text-base">Rustic Cinnamon Rolls</h4>
+                    </div>
+                </div>
+
+                <!-- Item 8: Cake -->
+                <div class="gallery-item group relative cursor-pointer overflow-hidden rounded-2xl shadow-md bg-white aspect-square border border-cream-200" data-category="cakes" onclick="openLightbox('https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&q=80&w=800', 'Rich Chocolate Fudge Cake', 'เค้กช็อกโกแลตเนื้อนุ่มฟูสลับชั้นกานาชสุดเข้มข้น ดำดิ่งกับรสชาติช็อกโกแลตพรีเมียม')">
+                    <img src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&q=80&w=500" alt="Chocolate Cake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cream-900/80 via-cream-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-pastel-peach uppercase tracking-widest font-semibold">Cakes</span>
+                        <h4 class="text-white font-bold text-sm sm:text-base">Rich Chocolate Fudge</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black/95 z-50 hidden opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center p-4">
+        <!-- Close button -->
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-3xl hover:text-pastel-peach transition-colors focus:outline-none" aria-label="Close Gallery">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Lightbox Content Container -->
+        <div class="relative max-w-4xl w-full flex flex-col items-center">
+            <!-- Image Frame -->
+            <div class="relative bg-white p-2 rounded-2xl max-h-[70vh] flex justify-center items-center overflow-hidden">
+                <img id="lightbox-img" src="" alt="Zoomed view" class="max-w-full max-h-[65vh] object-contain rounded-xl">
+            </div>
+
+            <!-- Image Info Box -->
+            <div class="text-center text-white mt-6 space-y-2 max-w-xl">
+                <h3 id="lightbox-title" class="text-xl sm:text-2xl font-bold text-pastel-peach"></h3>
+                <p id="lightbox-desc" class="text-gray-300 text-sm sm:text-base"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-20 bg-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-pastel-gold font-accent text-lg tracking-wider font-semibold uppercase">Signature Courses</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">คอร์สเรียนเปิดสอนประจำเดือนนี้ 🥐</h2>
+                <div class="w-24 h-1 bg-pastel-pink mx-auto rounded-full"></div>
+                <p class="text-gray-500">จองได้ทันที! ไม่จำเป็นต้องมีพื้นฐาน ทุกคอร์สรวมวัตถุดิบนำเข้า เครื่องดื่ม และขนมกลับบ้านเต็มก้อน</p>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Course 1 -->
+                <div class="bg-cream-100 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition duration-300 flex flex-col justify-between border border-cream-200">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=600" alt="French Croissant Masterclass" class="w-full h-60 object-cover">
+                        <div class="absolute top-4 left-4 bg-cream-900 text-white text-xs px-3 py-1.5 rounded-full font-semibold uppercase tracking-wider">ยอดนิยม 🔥</div>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-4 flex-grow">
+                        <div class="flex justify-between items-center text-xs font-bold text-pastel-gold tracking-wide uppercase">
+                            <span><i class="fa-solid fa-clock mr-1"></i> 6 ชั่วโมง</span>
+                            <span><i class="fa-solid fa-signal mr-1"></i> เริ่มต้น - ปานกลาง</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold hover:text-pastel-gold transition-colors">Premium French Croissant</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            เรียนรู้การรีดเนยแบบฝรั่งเศส (Lamination) ความลับของโพรงสวยแป้งครัวซองต์กรอบนอกนุ่มฉ่ำเนยสดแท้ AOP และเทคนิคทำไส้คาว-หวานยอดนิยม
+                        </p>
+                    </div>
+                    <div class="p-6 sm:p-8 pt-0 border-t border-cream-200 bg-cream-100/50 flex justify-between items-center mt-auto">
+                        <div>
+                            <span class="text-gray-400 text-xs block">ราคาปกติ</span>
+                            <span class="text-2xl font-black text-cream-900">฿4,900</span>
+                        </div>
+                        <button onclick="prefillBooking('Premium French Croissant', 4900)" class="bg-pastel-gold hover:bg-cream-900 text-white font-bold py-2.5 px-5 rounded-full transition-colors text-sm shadow-md">
+                            จองคลาสนี้
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="bg-cream-100 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition duration-300 flex flex-col justify-between border border-cream-200">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600" alt="Minimalist Korean Cake" class="w-full h-60 object-cover">
+                        <div class="absolute top-4 left-4 bg-pastel-pink text-cream-900 text-xs px-3 py-1.5 rounded-full font-semibold uppercase tracking-wider">น่ารักสุดๆ 🍰</div>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-4 flex-grow">
+                        <div class="flex justify-between items-center text-xs font-bold text-pastel-gold tracking-wide uppercase">
+                            <span><i class="fa-solid fa-clock mr-1"></i> 4.5 ชั่วโมง</span>
+                            <span><i class="fa-solid fa-signal mr-1"></i> ทุกระดับความรู้</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold hover:text-pastel-gold transition-colors">Korean Minimalist Cake</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            เจาะลึกเทคนิคการปาดครีมสปันจ์เค้ก (Sponges Cake) ด้วยวิปครีมนมแท้รสสัมผัสหอมละมุน พร้อมเทคนิคระบายสีครีมและการบีบตกแต่งสไตล์เกาหลี
+                        </p>
+                    </div>
+                    <div class="p-6 sm:p-8 pt-0 border-t border-cream-200 bg-cream-100/50 flex justify-between items-center mt-auto">
+                        <div>
+                            <span class="text-gray-400 text-xs block">ราคาปกติ</span>
+                            <span class="text-2xl font-black text-cream-900">฿3,800</span>
+                        </div>
+                        <button onclick="prefillBooking('Korean Minimalist Cake', 3800)" class="bg-pastel-gold hover:bg-cream-900 text-white font-bold py-2.5 px-5 rounded-full transition-colors text-sm shadow-md">
+                            จองคลาสนี้
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="bg-cream-100 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition duration-300 flex flex-col justify-between border border-cream-200">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=600" alt="Artisan Homemade Bread" class="w-full h-60 object-cover">
+                        <div class="absolute top-4 left-4 bg-pastel-mint text-cream-900 text-xs px-3 py-1.5 rounded-full font-semibold uppercase tracking-wider">สุขภาพดี 🥖</div>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-4 flex-grow">
+                        <div class="flex justify-between items-center text-xs font-bold text-pastel-gold tracking-wide uppercase">
+                            <span><i class="fa-solid fa-clock mr-1"></i> 5 ชั่วโมง</span>
+                            <span><i class="fa-solid fa-signal mr-1"></i> เหมาะสำหรับมือใหม่</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold hover:text-pastel-gold transition-colors">Artisan Sourdough & Shokupan</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            เรียนรู้วิธีเลี้ยงยีสต์ธรรมชาติ (Sourdough Starter) ด้วยตัวเอง และการอบขนมปัง Shokupan สไตล์ญี่ปุ่นแบบโฮมเมดไร้สารเคมี ยืดหยุ่นนุ่มนาน
+                        </p>
+                    </div>
+                    <div class="p-6 sm:p-8 pt-0 border-t border-cream-200 bg-cream-100/50 flex justify-between items-center mt-auto">
+                        <div>
+                            <span class="text-gray-400 text-xs block">ราคาปกติ</span>
+                            <span class="text-2xl font-black text-cream-900">฿4,200</span>
+                        </div>
+                        <button onclick="prefillBooking('Artisan Sourdough & Shokupan', 4200)" class="bg-pastel-gold hover:bg-cream-900 text-white font-bold py-2.5 px-5 rounded-full transition-colors text-sm shadow-md">
+                            จองคลาสนี้
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Hub: Live Booking Form & Interactive Price Calculator -->
+    <section id="booking" class="py-20 bg-cream-100 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- Decoration items -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-pastel-peach/40 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-pastel-mint/40 rounded-full blur-2xl"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-pastel-gold font-accent text-lg tracking-wider font-semibold uppercase">Enrollment & Calculation</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">คำนวณราคากลุ่มย่อยและจองเรียนทันที 🛒</h2>
+                <div class="w-24 h-1 bg-pastel-pink mx-auto rounded-full"></div>
+                <p class="text-gray-500">เลือกคอร์สเรียน วันที่ และจำนวนคนเพื่อประเมินราคาทันที พร้อมรับส่วนลดโปรโมชั่นกลุ่มและของแถมพิเศษ</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Registration Form Left Side (7 Cols) -->
+                <div class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl shadow-xl border border-cream-200">
+                    <form id="enrollForm" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-cream-900">ชื่อ-นามสกุล <span class="text-rose-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                                        <i class="fa-regular fa-user"></i>
+                                    </span>
+                                    <input type="text" id="studentName" required placeholder="เช่น สมศรี รักการอบ" class="w-full pl-10 pr-4 py-3 rounded-xl border border-cream-200 focus:outline-none focus:ring-2 focus:ring-pastel-gold/50 bg-cream-50/50">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-cream-900">เบอร์โทรศัพท์มือถือ <span class="text-rose-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </span>
+                                    <input type="tel" id="studentPhone" required placeholder="เช่น 089-XXXXXXX" class="w-full pl-10 pr-4 py-3 rounded-xl border border-cream-200 focus:outline-none focus:ring-2 focus:ring-pastel-gold/50 bg-cream-50/50">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-cream-900">อีเมล (เพื่อรับใบจองและชีทสูตร) <span class="text-rose-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </span>
+                                    <input type="email" id="studentEmail" required placeholder="name@domain.com" class="w-full pl-10 pr-4 py-3 rounded-xl border border-cream-200 focus:outline-none focus:ring-2 focus:ring-pastel-gold/50 bg-cream-50/50">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-cream-900">วันที่เรียนที่สะดวกเลือก <span class="text-rose-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                                        <i class="fa-regular fa-calendar"></i>
+                                    </span>
+                                    <input type="date" id="studentDate" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-cream-200 focus:outline-none focus:ring-2 focus:ring-pastel-gold/50 bg-cream-50/50">
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="border-cream-200">
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-cream-900 font-accent">1. เลือกคอร์สเรียนเบเกอรี่ <span class="text-rose-500">*</span></label>
+                                <select id="courseSelect" onchange="updatePriceCalculation()" class="w-full px-4 py-3 rounded-xl border border-cream-200 focus:outline-none focus:ring-2 focus:ring-pastel-gold/50 bg-cream-50/50">
+                                    <option value="Premium French Croissant" data-price="4900" selected>Premium French Croissant (฿4,900)</option>
+                                    <option value="Korean Minimalist Cake" data-price="3800">Korean Minimalist Cake (฿3,800)</option>
+                                    <option value="Artisan Sourdough & Shokupan" data-price="4200">Artisan Sourdough & Shokupan (฿4,200)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-cream-900">2. จำนวนผู้เรียนหลักสูตรเดียวกัน <span class="text-rose-500">*</span></label>
+                                <select id="quantitySelect" onchange="updatePriceCalculation()" class="w-full px-4 py-3 rounded-xl border border-cream-200 focus:outline-none focus:ring-2 focus:ring-pastel-gold/50 bg-cream-50/50">
+                                    <option value="1" selected>เรียนท่านเดียว (ไม่มีส่วนลด)</option>
+                                    <option value="2">สมัครคู่ 2 ท่าน (รับส่วนลด 10%)</option>
+                                    <option value="3">กลุ่มย่อย 3 ท่าน (รับส่วนลด 15%)</option>
+                                    <option value="4">เหมาปิดรอบส่วนตัว 4 ท่าน (รับส่วนลดสูงสุด 20%)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Extra Options Add-on -->
+                        <div class="space-y-3">
+                            <p class="text-sm font-semibold text-cream-900">3. สิทธิพิเศษ & อุปกรณ์เสริมเสริมความสุข (ทางเลือก)</p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <label class="flex items-center space-x-3 p-4 bg-cream-50/50 border border-cream-200 rounded-xl cursor-pointer hover:bg-cream-100 transition-colors">
+                                    <input type="checkbox" id="addonApron" onchange="updatePriceCalculation()" class="w-5 h-5 accent-pastel-gold rounded focus:ring-0">
+                                    <div>
+                                        <span class="block font-semibold text-sm">รับผ้ากันเปื้อนลายพรีเมียม</span>
+                                        <span class="text-xs text-gray-500">ปักชื่อตัวย่อของท่าน (+฿350)</span>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-center space-x-3 p-4 bg-cream-50/50 border border-cream-200 rounded-xl cursor-pointer hover:bg-cream-100 transition-colors">
+                                    <input type="checkbox" id="addonRecipe" onchange="updatePriceCalculation()" class="w-5 h-5 accent-pastel-gold rounded focus:ring-0">
+                                    <div>
+                                        <span class="block font-semibold text-sm">รับวิดีโอทบทวนย้อนหลัง</span>
+                                        <span class="text-xs text-gray-500">เข้าถึงกลุ่มปิดดูทบทวนตลอดชีวิต (+฿500)</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-pastel-gold hover:bg-cream-900 text-white font-bold py-4 rounded-xl transition-all duration-300 shadow-lg text-lg flex items-center justify-center space-x-2">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            <span>ยืนยันการจองคลาสเรียน</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Live Price Calculation Panel Right Side (5 Cols) -->
+                <div class="lg:col-span-5 bg-cream-900 text-cream-100 p-6 sm:p-10 rounded-3xl shadow-xl flex flex-col justify-between self-stretch border border-cream-900">
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-3 pb-4 border-b border-cream-100/20">
+                            <div class="w-10 h-10 rounded-full bg-pastel-gold flex items-center justify-center text-white text-lg">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold font-accent text-white">Live Summary</h3>
+                                <p class="text-xs text-cream-200/80">สรุปรายละเอียดและยอดสุทธิเรียลไทม์</p>
+                            </div>
+                        </div>
+
+                        <!-- Items Breakdowns -->
+                        <div class="space-y-4 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-cream-200/80">คอร์สที่เลือก:</span>
+                                <span id="summaryCourseName" class="font-bold text-white text-right">Premium French Croissant</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-cream-200/80">ราคาคอร์สเริ่มต้นต่อคน:</span>
+                                <span id="summaryBasePrice" class="font-bold text-white">฿4,900</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-cream-200/80">จำนวนผู้ลงเรียน:</span>
+                                <span id="summaryAttendees" class="font-bold text-white">1 ท่าน</span>
+                            </div>
+                            <div id="summaryDiscountRow" class="flex justify-between text-pastel-pink font-semibold hidden">
+                                <span>ส่วนลดโปรโมชั่นกลุ่ม:</span>
+                                <span id="summaryDiscount">-฿0</span>
+                            </div>
+                            <div id="summaryAddonsRow" class="flex justify-between text-pastel-mint font-semibold hidden">
+                                <span>บริการเสริมเพิ่มเติม:</span>
+                                <span id="summaryAddons">+฿0</span>
+                            </div>
+                        </div>
+
+                        <hr class="border-cream-100/20">
+
+                        <!-- Grand Total -->
+                        <div class="flex justify-between items-baseline pt-2">
+                            <span class="text-cream-200/90 text-base">ยอดชำระเงินสุทธิ:</span>
+                            <div class="text-right">
+                                <span id="summaryGrandTotal" class="text-4xl font-extrabold text-white">฿4,900</span>
+                                <span class="block text-[10px] text-cream-200/60 mt-1">** รวมภาษีมูลค่าเพิ่มเรียบร้อยแล้ว</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trust factors badges -->
+                    <div class="mt-8 pt-6 border-t border-cream-100/20 space-y-4">
+                        <div class="flex items-start space-x-3 text-xs text-cream-200/80">
+                            <i class="fa-solid fa-shield-halved text-pastel-gold text-sm mt-0.5"></i>
+                            <p><strong>รับประกันความพึงพอใจ:</strong> สามารถขอเลื่อนวันเรียนได้ฟรี 1 ครั้ง (โปรดแจ้งล่วงหน้าอย่างน้อย 5 วันทำการ)</p>
+                        </div>
+                        <div class="flex items-start space-x-3 text-xs text-cream-200/80">
+                            <i class="fa-solid fa-receipt text-pastel-gold text-sm mt-0.5"></i>
+                            <p><strong>เอกสารอย่างเป็นทางการ:</strong> ระบบจะส่งเอกสารใบจองและกำหนดการเตรียมพร้อมอย่างละเอียดทางอีเมลของคุณทันทีหลังกดยืนยัน</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beautiful Success Booking Modal (Avoid Alert) -->
+    <div id="successModal" class="fixed inset-0 bg-cream-900/85 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-cream-200 transform scale-95 transition-transform duration-300">
+            <!-- Header Green Top -->
+            <div class="bg-pastel-mint py-6 text-center text-cream-900 relative">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-2 shadow-md">
+                    <i class="fa-solid fa-check text-emerald-600 text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-accent">จองคลาสเรียนสำเร็จ! 🎉</h3>
+                <p class="text-xs font-medium tracking-wide opacity-80 uppercase">Le Petit Four Baker Studio</p>
+            </div>
+
+            <!-- Receipt Details Body -->
+            <div class="p-6 sm:p-8 space-y-4">
+                <p class="text-center text-gray-500 text-sm">เราได้รับข้อมูลสมัครเรียนของท่านแล้ว ยินดีต้อนรับเข้าสู่วันที่แสนหอมหวาน!</p>
+                
+                <div class="bg-cream-100 p-4 rounded-2xl border border-cream-200 space-y-3 text-sm">
+                    <div class="flex justify-between"><span class="text-gray-500">ผู้จอง:</span><span id="ticketStudentName" class="font-bold"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">คอร์สที่เลือก:</span><span id="ticketCourseName" class="font-bold text-pastel-gold"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">วันเวลาเรียนสะดวก:</span><span id="ticketDate" class="font-bold"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">จำนวนที่นั่ง:</span><span id="ticketAttendees" class="font-bold"></span></div>
+                    <hr class="border-cream-200">
+                    <div class="flex justify-between text-base"><span class="font-bold text-cream-900">ยอดรวมยอดชำระ:</span><span id="ticketPrice" class="font-black text-emerald-600"></span></div>
+                </div>
+
+                <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start space-x-2">
+                    <i class="fa-solid fa-circle-exclamation mt-0.5 text-amber-600 flex-shrink-0"></i>
+                    <p>กรุณาเช็กกล่องข้อความอีเมลของท่าน ทีมงานผู้ดูแลคลาสเรียนได้ส่งลิงก์ชำระค่าธรรมเนียมมัดจำและแผนที่บอกเส้นทางสำหรับการเดินทางเรียบร้อยแล้วค่ะ</p>
+                </div>
+            </div>
+
+            <!-- Footer Close CTA Button -->
+            <div class="px-6 py-4 bg-cream-50 border-t border-cream-200 flex justify-end">
+                <button onclick="closeSuccessModal()" class="bg-cream-900 hover:bg-pastel-gold text-white font-semibold py-2.5 px-6 rounded-xl transition-colors text-sm w-full sm:w-auto">
+                    ตกลง ยินดีด้วยค่ะ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chef Mentors Profiles -->
+    <section id="chefs" class="py-20 bg-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-pastel-gold font-accent text-lg tracking-wider font-semibold uppercase">Professional Mentors</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">เชฟครูผู้สอนระดับพรีเมียม 🧑‍🍳</h2>
+                <div class="w-24 h-1 bg-pastel-pink mx-auto rounded-full"></div>
+                <p class="text-gray-500">เรียนรู้อย่างใกล้ชิด สนุกสนาน คอยดูแลประคองฝีมือให้ทุกเทคนิคสำเร็จไปพร้อมกัน</p>
+            </div>
+
+            <!-- Chef Profiles Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Chef 1 -->
+                <div class="bg-cream-100 rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-cream-200 flex flex-col items-center text-center">
+                    <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-white shadow-md mb-6">
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&q=80&w=400" alt="Chef Jane" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/E3C5B5/4A3B32?text=Chef+Jane'">
+                    </div>
+                    <span class="bg-pastel-peach text-cream-900 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider mb-2">เชฟใหญ่ผู้ร่วมก่อตั้ง</span>
+                    <h3 class="text-xl font-bold">เชฟ เจน - อนงค์นาถ</h3>
+                    <p class="text-sm text-pastel-gold font-medium mb-4">พาสทรีเชฟดีกรีสถาบันชื่อดังระดับโลก</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        เชฟเจนมีประสบการณ์ทำเบเกอรี่มากกว่า 8 ปี เชี่ยวชาญการอบขนมปังฝรั่งเศสและขนมพาสทรีแบบดั้งเดิม ใส่ใจรายละเอียดสูง เข้าใจจุดอ่อนและปรับท่าทางการอบให้ผู้เรียนได้อย่างเชี่ยวชาญ
+                    </p>
+                </div>
+
+                <!-- Chef 2 -->
+                <div class="bg-cream-100 rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-cream-200 flex flex-col items-center text-center">
+                    <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-white shadow-md mb-6">
+                        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&q=80&w=400" alt="Chef Shin" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/E3C5B5/4A3B32?text=Chef+Shin'">
+                    </div>
+                    <span class="bg-pastel-yellow text-cream-900 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider mb-2">หัวหน้าเชฟตกแต่งเค้ก</span>
+                    <h3 class="text-xl font-bold">เชฟ ชิน - มินโฮ</h3>
+                    <p class="text-sm text-pastel-gold font-medium mb-4">เชฟสายหวาน ประสบการณ์จากเกาหลี</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        ผู้คิดค้นสูตรเค้กมินิมอลที่ไม่หวานเลี่ยนเกินไป และมีสูตรการปาดครีมเฉพาะตัวที่เรียนรู้ได้ง่ายใน 1 วัน สอนด้วยความอ่อนโยน ตกแต่งเค้กได้ดุจมีเวทมนตร์
+                    </p>
+                </div>
+
+                <!-- Chef 3 -->
+                <div class="bg-cream-100 rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-cream-200 flex flex-col items-center text-center">
+                    <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-white shadow-md mb-6">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400" alt="Chef May" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/E3C5B5/4A3B32?text=Chef+May'">
+                    </div>
+                    <span class="bg-pastel-mint text-cream-900 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider mb-2">ผู้ช่วยและผู้จัดเตรียมวัตถุดิบ</span>
+                    <h3 class="text-xl font-bold">เชฟ เมย์ - เมทินี</h3>
+                    <p class="text-sm text-pastel-gold font-medium mb-4">ผู้ดูแลเทคนิคการชั่งตวงเบื้องต้น</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        ผู้ช่วยคนสำคัญที่จะช่วยดูแลการคุมสัดส่วนวัตถุดิบให้เป็นระเบียบเรียบร้อยอยู่ตลอดคลาส ทำให้ผู้เรียนมือใหม่รู้สึกผ่อนคลายและมีกำลังใจตั้งแต่นาทีแรกของการเรียนรู้
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (Accordion) -->
+    <section id="faq" class="py-20 bg-cream-100 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 space-y-3">
+                <span class="text-pastel-gold font-accent text-lg tracking-wider font-semibold uppercase">Got Questions?</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">คำถามที่พบบ่อย (FAQ) 🙋‍♀️</h2>
+                <div class="w-24 h-1 bg-pastel-pink mx-auto rounded-full"></div>
+                <p class="text-gray-500">ตอบทุกข้อสงสัยเกี่ยวกับการเตรียมตัวสำหรับการเรียนเบเกอรี่กับพวกเรา</p>
+            </div>
+
+            <!-- Accordion List -->
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-cream-200 overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <span class="font-bold text-cream-900 text-base sm:text-lg">ไม่มีพื้นฐานการทำขนมมาก่อนเลย สามารถเริ่มเรียนได้ไหมคะ?</span>
+                        <span id="faq-icon-1" class="text-pastel-gold text-xl transform transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div id="faq-ans-1" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-gray-600 text-sm sm:text-base border-t border-cream-100 leading-relaxed">
+                            เรียนได้อย่างแน่นอนค่ะ คลาสเรียนทั้งหมดออกแบบมาเพื่อรองรับผู้เริ่มต้นแบบศูนย์ (Zero-base) เชฟผู้สอนจะสอนอธิบายเจาะลึกตั้งแต่ประวัติความรู้เรื่องชนิดของแป้ง นวดแป้ง การเตรียมวัตถุดิบอย่างปลอดภัย และการใช้เตาอบจนเชี่ยวชาญค่ะ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-cream-200 overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <span class="font-bold text-cream-900 text-base sm:text-lg">วันเรียนจริงต้องจัดเตรียมอุปกรณ์หรือเครื่องปรุงอะไรไปบ้างไหมคะ?</span>
+                        <span id="faq-icon-2" class="text-pastel-gold text-xl transform transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div id="faq-ans-2" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-gray-600 text-sm sm:text-base border-t border-cream-100 leading-relaxed">
+                            ไม่ต้องเตรียมอะไรมาเลยค่ะ ทางสตูดิโอจัดเตรียมอุปกรณ์อบขนมทั้งหมด ผ้ากันเปื้อนส่วนตัว วัตถุดิบคุณภาพพรีเมียมนำเข้า และมีของว่างคอฟฟี่เบรกคอยบริการตลอดวัน สิ่งที่แนะนำให้พกมาคือรอยยิ้มและความอยากสนุกสนานเท่านั้นค่ะ!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-cream-200 overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <span class="font-bold text-cream-900 text-base sm:text-lg">ทำขนมเสร็จแล้ว สามารถห่อกลับบ้านไปฝากคนอื่นได้ไหม?</span>
+                        <span id="faq-icon-3" class="text-pastel-gold text-xl transform transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div id="faq-ans-3" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-gray-600 text-sm sm:text-base border-t border-cream-100 leading-relaxed">
+                            สามารถแพ็คกลับบ้านได้ทั้งหมดเลยค่ะ! ทุกคอร์สเรียนจะได้รับขนมเต็มส่วนตามเมนู เช่น ครัวซองต์อบร้อน 6 ชิ้นใหญ่ หรือเค้กเกาหลีเต็มก้อนขนาด 1-2 ปอนด์ โดยเราเตรียมกล่องพัสดุน่ารักสไตล์คาเฟ่เพื่อให้ท่านสามารถนำไปเป็นของขวัญอันล้ำค่าได้ทันที
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-cream-200 overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <span class="font-bold text-cream-900 text-base sm:text-lg">หากติดธุระสำคัญกะทันหัน สามารถขอเลื่อนวันหรือยกเลิกได้ไหม?</span>
+                        <span id="faq-icon-4" class="text-pastel-gold text-xl transform transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div id="faq-ans-4" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-gray-600 text-sm sm:text-base border-t border-cream-100 leading-relaxed">
+                            เรายินดีอำนวยความสะดวกด้วยการเลื่อนวันเรียนฟรี 1 ครั้ง โดยโปรดส่งข้อความแจ้งทีมงานก่อนล่วงหน้าคลาสเรียนอย่างน้อย 5 วันทำการ เพื่อลดความเสียหายจากวัตถุดิบสดที่เชฟจัดเตรียมเฉพาะบุคคล สำหรับกรณีที่ยกเลิกไม่มาคลาสเรียนทางสตูดิโอขออนุญาตสงวนสิทธิ์ไม่คืนเงินมัดจำค่ะ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Hub Section -->
+    <section class="py-20 bg-white px-4 sm:px-6 lg:px-8 border-t border-cream-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Details Info (6 Cols) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-pastel-gold font-accent text-lg tracking-wider font-semibold uppercase">Reach Out to Us</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold">ที่ตั้งและหลากหลายช่องทางการติดต่อ 🗺️</h2>
+                    <div class="w-20 h-1 bg-pastel-pink rounded-full"></div>
+                    <p class="text-gray-500 leading-relaxed">
+                        สตูดิโอตั้งอยู่กลางใจเมือง ย่านทองหล่อ-สุขุมวิท 21 เดินทางง่ายดาย สะดวกสบายด้วยรถไฟฟ้า BTS และมีที่จอดรถยนต์ส่วนตัวให้บริการฟรี
+                    </p>
+
+                    <!-- Contact Details cards -->
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4 p-4 rounded-2xl hover:bg-cream-100 transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-pastel-peach/30 text-cream-900 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">สถานที่ตั้งพิกัดสตูดิโอ</h4>
+                                <p class="text-xs text-gray-500">ซอยทองหล่อ 15 แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 p-4 rounded-2xl hover:bg-cream-100 transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-pastel-mint/40 text-cream-900 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">อีเมลบริการสอบถามข้อมูล</h4>
+                                <p class="text-xs text-gray-500">support@lepetitfour-studio.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 p-4 rounded-2xl hover:bg-cream-100 transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-pastel-yellow/50 text-cream-900 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">สายด่วนช่วยเหลือ</h4>
+                                <p class="text-xs text-gray-500">02-987-6543 (เปิดทำการอังคาร - อาทิตย์ 09:00 - 18:00 น.)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connect with Social Circle -->
+                    <div class="pt-4 space-y-3">
+                        <h4 class="font-bold text-sm text-gray-600">เชื่อมต่อกับโลกโซเชียลเพื่อชมกิจกรรมใหม่ล่าสุด:</h4>
+                        <div class="flex space-x-3">
+                            <a href="#" class="w-10 h-10 rounded-full bg-[#1877F2] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-md" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-[#E1306C] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-md" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-[#06C755] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-md" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-[#FF0000] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-md" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Designed Creative Map Display (6 Cols) -->
+                <div class="lg:col-span-6 relative">
+                    <div class="absolute -inset-2 bg-gradient-to-r from-pastel-peach to-pastel-yellow rounded-3xl blur-md opacity-30"></div>
+                    <div class="relative bg-cream-100 rounded-3xl p-4 shadow-xl border border-cream-200 overflow-hidden h-[380px] flex flex-col justify-between">
+                        <!-- Top header of map card -->
+                        <div class="flex items-center justify-between pb-3 border-b border-cream-200">
+                            <span class="text-xs font-bold text-pastel-gold uppercase tracking-widest"><i class="fa-solid fa-map-pin mr-1 text-rose-500"></i> Local Map View</span>
+                            <span class="text-[10px] bg-white px-2 py-0.5 rounded-full text-gray-500 border border-cream-200">เปิดแผนที่ Google Map</span>
+                        </div>
+                        
+                        <!-- Map Creative Simulation -->
+                        <div class="flex-grow my-4 bg-white rounded-2xl relative overflow-hidden flex items-center justify-center border border-cream-200">
+                            <!-- Artistic Map Mock Illustration -->
+                            <div class="absolute inset-0 bg-[#e5e9f0]/40 opacity-80 flex flex-col justify-between p-4 pointer-events-none">
+                                <div class="w-full h-2 bg-white rounded-full rotate-6"></div>
+                                <div class="w-2/3 h-2 bg-white rounded-full -rotate-12 self-end"></div>
+                                <div class="w-full h-2 bg-white rounded-full"></div>
+                            </div>
+                            
+                            <!-- Central Marker -->
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div class="w-14 h-14 bg-pastel-pink rounded-full flex items-center justify-center animate-bounce shadow-lg border-2 border-white">
+                                    <i class="fa-solid fa-cake-candles text-cream-900 text-2xl"></i>
+                                </div>
+                                <div class="bg-cream-900 text-white font-bold text-xs py-1 px-3 rounded-lg shadow-md mt-2 whitespace-nowrap">
+                                    Le Petit Four Baker Studio
+                                </div>
+                                <span class="text-[9px] text-gray-400 font-semibold mt-1">BTS ทองหล่อ ทางออก 3</span>
+                            </div>
+                        </div>
+
+                        <!-- Footer actions for navigation -->
+                        <div class="flex gap-2">
+                            <button onclick="window.open('#')" class="flex-grow bg-white hover:bg-cream-200 text-cream-900 font-bold py-2 px-4 rounded-xl text-xs transition-colors border border-cream-200 flex items-center justify-center space-x-1.5 shadow-sm">
+                                <i class="fa-solid fa-diamond-turn-right text-pastel-gold"></i>
+                                <span>เส้นทางนำทางเดินทาง</span>
+                            </button>
+                            <button onclick="window.open('#')" class="bg-cream-900 text-white font-bold py-2 px-4 rounded-xl text-xs hover:bg-pastel-gold transition-colors shadow-sm">
+                                คัดลอกพิกัดละติจูด
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-cream-900 text-cream-100 py-16 px-4 sm:px-6 lg:px-8 border-t border-cream-900/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 pb-12 border-b border-cream-100/10">
+                <!-- Footer Column 1: Brand Info -->
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-pastel-peach flex items-center justify-center text-cream-900">
+                            <i class="fa-solid fa-cookie-bite text-xl"></i>
+                        </div>
+                        <span class="font-accent text-xl font-bold tracking-tight text-white">Le Petit Four</span>
+                    </div>
+                    <p class="text-xs text-cream-200/60 leading-relaxed">
+                        สตูดิโอสอนเบเกอรี่ระดับพรีเมียม เพื่อส่งผ่านรอยยิ้ม ความชำนาญการ และกลิ่นหอมกรุ่นของขนมปังทุกอณู
+                    </p>
+                </div>
+
+                <!-- Footer Column 2: Quick Links -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-sm tracking-wide text-white">ลิงก์เมนูด่วน</h4>
+                    <ul class="space-y-2 text-xs text-cream-200/80">
+                        <li><a href="#home" class="hover:text-pastel-peach transition-colors">หน้าหลักผู้จอง</a></li>
+                        <li><a href="#courses" class="hover:text-pastel-peach transition-colors">คอร์สเรียนเบเกอรี่รายสัปดาห์</a></li>
+                        <li><a href="#gallery" class="hover:text-pastel-peach transition-colors">แกลลอรี่ภาพผลงานเรียน</a></li>
+                        <li><a href="#booking" class="hover:text-pastel-peach transition-colors">คำนวณราคาและสำรองคลาส</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 3: Contact quick facts -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-sm tracking-wide text-white font-accent">Office Hours</h4>
+                    <ul class="space-y-2 text-xs text-cream-200/80">
+                        <li>เปิดทำการ: อังคาร - อาทิตย์</li>
+                        <li>เวลาสอน: 09:00 - 18:00 น.</li>
+                        <li>(ปิดให้บริการทุกวันจันทร์)</li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 4: Newsletter placeholder -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-sm tracking-wide text-white">สมัครรับข่าวสาร & โปรลับ</h4>
+                    <p class="text-xs text-cream-200/60">เราจะไม่ส่งสแปม จะส่งเฉพาะโค้ดลดและเมนูสูตรขนมเปิดตัวคลาสใหม่เท่านั้น</p>
+                    <div class="flex">
+                        <input type="email" placeholder="อีเมลของคุณ..." class="px-3 py-2 rounded-l-xl bg-white/10 text-white placeholder-cream-200/40 text-xs focus:outline-none w-full border border-white/10 focus:border-pastel-peach">
+                        <button onclick="handleSubscribeNewsletter()" class="bg-pastel-peach hover:bg-white text-cream-900 font-bold px-4 py-2 rounded-r-xl text-xs transition-colors">
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-cream-200/40 space-y-4 md:space-y-0">
+                <p>© 2026 Le Petit Four Baking Studio. สงวนลิขสิทธิ์ทุกประการ.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-cream-100 transition-colors">นโยบายความเป็นส่วนตัว</a>
+                    <a href="#" class="hover:text-cream-100 transition-colors">ข้อตกลงและเงื่อนไขการใช้</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dynamic Site Scripting -->
+    <script>
+        // ----------------------------------------
+        // Mobile Navigation Menu Toggle
+        // ----------------------------------------
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // ----------------------------------------
+        // Portfolio/Gallery Category Filter
+        // ----------------------------------------
+        function filterGallery(category) {
+            // Update active state tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active state to clicked button
+            event.target.classList.add('active');
+
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'block';
+                    // Trigger tiny reflow/animation
+                    setTimeout(() => item.style.opacity = '1', 50);
+                } else {
+                    const itemCat = item.getAttribute('data-category');
+                    if (itemCat === category) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 50);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 300);
+                    }
+                }
+            });
+        }
+
+        // ----------------------------------------
+        // Gallery Lightbox Modal Logic
+        // ----------------------------------------
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+
+        function openLightbox(imgSrc, title, desc) {
+            lightboxImg.src = imgSrc;
+            lightboxTitle.innerText = title;
+            lightboxDesc.innerText = desc;
+            
+            lightbox.classList.remove('hidden');
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+            }, 50);
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close Lightbox when clicking outside the main frame
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // ----------------------------------------
+        // Course Selector & Real-Time Price Calculator
+        // ----------------------------------------
+        function prefillBooking(courseName, price) {
+            const courseSelect = document.getElementById('courseSelect');
+            courseSelect.value = courseName;
+            
+            // Smoothly scroll down to booking section
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            
+            // Trigger price calculation logic
+            updatePriceCalculation();
+        }
+
+        function updatePriceCalculation() {
+            const courseSelect = document.getElementById('courseSelect');
+            const selectedOption = courseSelect.options[courseSelect.selectedIndex];
+            const basePrice = parseInt(selectedOption.getAttribute('data-price')) || 0;
+            
+            const quantitySelect = document.getElementById('quantitySelect');
+            const qty = parseInt(quantitySelect.value) || 1;
+
+            // Compute Base Total
+            let rawSubtotal = basePrice * qty;
+            let discountPercentage = 0;
+            
+            // Apply group discounts based on attendees quantity
+            if (qty === 2) {
+                discountPercentage = 0.10; // 10%
+            } else if (qty === 3) {
+                discountPercentage = 0.15; // 15%
+            } else if (qty >= 4) {
+                discountPercentage = 0.20; // 20%
+            }
+
+            const discountAmount = Math.round(rawSubtotal * discountPercentage);
+            let finalPrice = rawSubtotal - discountAmount;
+
+            // Extra addons calculations
+            let addonPrice = 0;
+            const addonApron = document.getElementById('addonApron');
+            const addonRecipe = document.getElementById('addonRecipe');
+
+            if (addonApron.checked) {
+                addonPrice += (350 * qty); // Addon per attendee
+            }
+            if (addonRecipe.checked) {
+                addonPrice += 500; // Flat addon rate
+            }
+
+            finalPrice += addonPrice;
+
+            // Update DOM display dynamically (Left Live Summary Box)
+            document.getElementById('summaryCourseName').innerText = selectedOption.value;
+            document.getElementById('summaryBasePrice').innerText = '฿' + basePrice.toLocaleString();
+            document.getElementById('summaryAttendees').innerText = qty + ' ท่าน';
+
+            // Discount Row Control
+            const discountRow = document.getElementById('summaryDiscountRow');
+            if (discountAmount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('summaryDiscount').innerText = '-฿' + discountAmount.toLocaleString();
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            // Addons Row Control
+            const addonsRow = document.getElementById('summaryAddonsRow');
+            if (addonPrice > 0) {
+                addonsRow.classList.remove('hidden');
+                document.getElementById('summaryAddons').innerText = '+฿' + addonPrice.toLocaleString();
+            } else {
+                addonsRow.classList.add('hidden');
+            }
+
+            // Ultimate Total Update
+            document.getElementById('summaryGrandTotal').innerText = '฿' + finalPrice.toLocaleString();
+        }
+
+        // Initialize Price calculation display once page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            updatePriceCalculation();
+        });
+
+        // ----------------------------------------
+        // Enrollment Form Submission Handler
+        // ----------------------------------------
+        const successModal = document.getElementById('successModal');
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Fetch inputs data
+            const nameInput = document.getElementById('studentName').value;
+            const selectedCourse = document.getElementById('courseSelect').value;
+            const selectedDateInput = document.getElementById('studentDate').value;
+            const selectedQty = document.getElementById('quantitySelect').value;
+            const finalCalculatedPrice = document.getElementById('summaryGrandTotal').innerText;
+
+            // Transform date format to pretty Thai date
+            let prettyDate = selectedDateInput;
+            if (selectedDateInput) {
+                const parts = selectedDateInput.split('-');
+                if (parts.length === 3) {
+                    const months = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+                    const yearThai = parseInt(parts[0]) + 543;
+                    const monthText = months[parseInt(parts[1]) - 1];
+                    prettyDate = `${parts[2]} ${monthText} ${yearThai}`;
+                }
+            }
+
+            // Inject success values to customized modal ticket
+            document.getElementById('ticketStudentName').innerText = nameInput;
+            document.getElementById('ticketCourseName').innerText = selectedCourse;
+            document.getElementById('ticketDate').innerText = prettyDate;
+            document.getElementById('ticketAttendees').innerText = selectedQty + " ท่าน";
+            document.getElementById('ticketPrice').innerText = finalCalculatedPrice;
+
+            // Show Success Custom Modal instead of standard system alert()
+            successModal.classList.remove('hidden');
+            setTimeout(() => {
+                successModal.classList.remove('opacity-0');
+            }, 50);
+        }
+
+        function closeSuccessModal() {
+            successModal.classList.add('opacity-0');
+            setTimeout(() => {
+                successModal.classList.add('hidden');
+            }, 300);
+
+            // Reset booking form values safely
+            document.getElementById('enrollForm').reset();
+            updatePriceCalculation();
+        }
+
+        // ----------------------------------------
+        // FAQ Accordion Toggle Actions
+        // ----------------------------------------
+        function toggleFaq(id) {
+            const ans = document.getElementById(`faq-ans-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+
+            if (ans.style.maxHeight === '0px' || ans.style.maxHeight === '') {
+                // Open and set max-height to its scroll-height
+                ans.style.maxHeight = ans.scrollHeight + 'px';
+                icon.style.transform = 'rotate(45deg)';
+                icon.classList.add('text-pastel-pink');
+            } else {
+                // Close
+                ans.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+                icon.classList.remove('text-pastel-pink');
+            }
+        }
+
+        // Newsletter subscription simulated success
+        function handleSubscribeNewsletter() {
+            // Simulated beautifully without alert()
+            const successToast = document.createElement('div');
+            successToast.className = "fixed bottom-5 right-5 bg-cream-900 text-white px-6 py-4 rounded-2xl shadow-2xl z-50 border border-pastel-peach/40 flex items-center space-x-3 transition-all transform translate-y-10 opacity-0 duration-500";
+            successToast.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-pastel-mint flex items-center justify-center text-cream-900">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <div>
+                    <h5 class="font-bold text-sm">ยินดีต้อนรับผู้รับข่าวสารใหม่!</h5>
+                    <p class="text-[10px] text-gray-300">เราได้ลงทะเบียนอีเมลของท่านเข้าร่วมกลุ่มโปรโมชั่นแล้วครับ</p>
+                </div>
+            `;
+            document.body.appendChild(successToast);
+
+            // Animation timing
+            setTimeout(() => {
+                successToast.classList.remove('translate-y-10', 'opacity-0');
+            }, 100);
+
+            setTimeout(() => {
+                successToast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => {
+                    successToast.remove();
+                }, 500);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
